@@ -30,3 +30,9 @@ var svc = new Service({
   They get logged to `stdout`, which means they won't show up in the event log. Normally, this is just dumped to the console, but since node-windows processes aren't running in a console, these messages are essentially lost without some other means of capturing them. As of right now, it's best to use the built in logging capabilities of node-windows or another dedicated logging module to write application info to a file.
 
   That said, I have considered adding a configuration attribute to allow for redirecting console.log to the event log.... but the event log isn't really supposed to be a full syslog... so I'm on the fence between principle and pragmatism.
+
+1. **My script runs fine on it's own, but not with node-windows. Why?**
+
+The most common reason for this type of behavior is the configuration of a path. For example, a lot of people use `__dirname` to define a path within their script without understanding `__dirname` is a _relative_ path. It can and often does differ between a child and parent process. As the documentation suggests, it is always best to use absolute paths, not relative paths. Remember that node-windows spawns your script _as a new child process_, which is why the working directory is different from when you run `node myscript.js`. This is not specific to node-windows, this is the context most Windows background services run in.
+
+Another common issue is a misunderstanding of how a third party module is used within an app. Some modules make assumptions about the context in which they're running. Make sure you understand what your third party modules are doing, don't just use them blindly. Running a node script as a daemon is very different from running as a server or worker.
