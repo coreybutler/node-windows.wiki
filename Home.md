@@ -19,7 +19,7 @@ var svc = new Service({
 
   Node-windows is not supported on operating systems that have reached EOL (End of Life) with Microsoft.
 
-## Why doesn't this doesn't work with supervisor, forever, or nssm?
+## Why doesn't this work with supervisor, forever, or nssm?
 
   Supervisor, Forever, and NSSM all provide the same functionality as node-windows. Using them together would be like using a hammer to use a hammer to pound a nail, i.e. it's redundant. Use node-windows OR one of these others.
 
@@ -36,3 +36,13 @@ var svc = new Service({
   The most common reason for this type of behavior is the configuration of a path. For example, a lot of people use `__dirname` to define a path within their script without understanding `__dirname` is a _relative_ path. It can and often does differ between a child and parent process. As the documentation suggests, it is always best to use absolute paths, not relative paths. Remember that node-windows spawns your script _as a new child process_, which is why the working directory is different from when you run `node myscript.js`. This is not specific to node-windows, this is the context most Windows background services run in.
 
   Another common issue is a misunderstanding of how a third party module is used within an app. Some modules make assumptions about the context in which they're running. Make sure you understand what your third party modules are doing, don't just use them blindly. Running a node script as a daemon is very different from running as a server or worker.
+
+## Can a `.exe` created with node-windows run on a computer without Node.js installed?
+
+Short answer: _No_. 
+
+Detailed answer: node-windows is designed to run on systems with Node.js installed. It is a wrapper for managing the not-so-intuitive parts of dealing with background services and logging on Windows (or [Mac](https://github.com/coreybutler/node-mac)/[Linux](https://github.com/coreybutler/node-linux)). The purpose of this project is not to create fully bound binaries. Node.js is updated frequently, often times with vulnerability patches. By maintaining separation, it is possible to apply new versions of Node.js to a computer without modifying the generated node-windows executable. 
+
+For version management, please see [NVM for Windows](https://github.com/coreybutler/nvm-windows).
+
+If you really want to ship a completely self-contained Node-based application, [Electron](https://electron.atom.io) and [NW.js](https://nwjs.io/) are good options. I haven't used it, but [nexe](https://github.com/nexe/nexe) looks promising if you just want to ship a single executable.
