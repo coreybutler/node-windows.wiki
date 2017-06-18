@@ -17,7 +17,7 @@ var svc = new Service({
 
 ## Why doesn't this work on Windows XP?
 
-  Node-windows is not supported on operating systems that have reached EOL (End of Life) with Microsoft.
+  Node-windows is not supported on operating systems that have reached EOL (End of Life) with Microsoft. That said, it will work in some Windows XP environments, but I have no plans to offer support for this.
 
 ## Why doesn't this work with supervisor, forever, or nssm?
 
