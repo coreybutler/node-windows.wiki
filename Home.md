@@ -52,3 +52,7 @@ If you really want to ship a completely self-contained Node-based application, [
 Most operating systems require special privileges to run anything under port 1024. Many configurations make an exception for port 80 due to it's widespread use as a web server. Port 443 (default for HTTPS) may be subject to these permission restrictions.
 
 Most versions of Windows actually support using ports under 1024 by default, but locked down environments may restrict use of ports under 1024. In this case, the only resolution is to launch your service under a user account that has administrative privileges.
+
+## Using Node-windows With Electron/NW.js
+
+Node-windows can be used _within_ an Electron/NW.js app, but only if you want the app to generate new services dynamically. Node-windows _should not be used to run an Electron/NW.js app_. Electron/NW.js both have their own daemon/service manager, making node-windows unnecessary for Electron/NW.js.
