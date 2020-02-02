@@ -56,3 +56,5 @@ Most versions of Windows actually support using ports under 1024 by default, but
 ## Using Node-windows With Electron/NW.js
 
 Node-windows can be used _within_ an Electron/NW.js app, but only if you want the app to generate new services dynamically. Node-windows _should not be used to run an Electron/NW.js app_. Electron/NW.js both have their own daemon/service manager, making node-windows unnecessary for Electron/NW.js.
+
+There is a great thread about using node-windows with Electron in [issue 245](https://github.com/coreybutler/node-windows/issues/245)
