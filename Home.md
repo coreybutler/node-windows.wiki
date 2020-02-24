@@ -5,7 +5,7 @@
   Sometimes this logs "The process terminated unexpectedly.". Often times the script runs perfectly when used without 
 using node-windows, but fails to start when node-windows is used. The most common cause for this is a faulty installation.
 
-  ```js
+```javascript
 var svc = new Service({
   name:'MyService',
   description: 'Description',
@@ -14,6 +14,20 @@ var svc = new Service({
 ```
 
   The problem above is the use of the `__dirname` variable, which is a a _relative_ reference (as opposed to an absolute reference). Since node-windows uses a wrapper, `__dirname` refers to the root of the node-windows module, not your script. Per the [instructions on the README](https://github.com/coreybutler/node-windows#windows-services), always use an absolute path.
+
+## My script installs, but stops after a few seconds. Why?
+
+The most common reason for this behavior is a misconfiguration within your script, or lack of a permission.
+
+**_Common Filepath Oversights:_**
+
+If a script is importing/requiring another file (such as another script, `xxx.json`, `package.json`, etc), it is important to make sure the process understands exactly where those files exist. Remember, using relative paths (i.e. `./path/to/wherever`), `__dirname`, and/or `__filepath` are not advised because the root directory will not be the same when the script is run as a process. See [My script runs fine on it's own, but not with node-windows. Why?](https://github.com/coreybutler/node-windows/wiki#my-script-runs-fine-on-its-own-but-not-with-node-windows-why) and the question above.
+
+**_Common Permission Oversights:_**
+
+Sometimes scripts do not have read/write permissions to files, primarily because authors forget to consider that the _user account used to launch the service_ may not have the same permissions the developer has when developing the project.
+
+Another common issue for developing **API** and **web server** applications are port permissions. Remember, Windows restricts port use on ports below 1024. See [My HTTP service runs, but my HTTPS service doesn't!](https://github.com/coreybutler/node-windows/wiki#my-http-service-runs-but-my-https-service-doesnt)
 
 ## Why doesn't this work on Windows XP?
 
