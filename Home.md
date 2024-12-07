@@ -13,7 +13,7 @@ var svc = new Service({
 });
 ```
 
-  The problem above is the use of the `__dirname` variable, which is a a _relative_ reference (as opposed to an absolute reference). Since node-windows uses a wrapper, `__dirname` refers to the root of the node-windows module, not your script. Per the [instructions on the README](https://github.com/coreybutler/node-windows#windows-services), always use an absolute path.
+  The problem above is the use of the `__dirname` variable, which is a _relative_ reference (as opposed to an absolute reference). Since node-windows uses a wrapper, `__dirname` refers to the root of the node-windows module, not your script. Per the [instructions on the README](https://github.com/coreybutler/node-windows#windows-services), always use an absolute path.
 
 ## My script installs, but stops after a few seconds. Why?
 
